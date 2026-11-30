@@ -57,6 +57,8 @@ class SemanticResult:
     latency_ms: float = 0.0
     prompt_version: str = "v2"
     raw_output: str = ""
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
 
     def to_dict(self) -> dict:
         return {
@@ -64,6 +66,8 @@ class SemanticResult:
             "detail": self.detail,
             "latency_ms": round(self.latency_ms, 1),
             "prompt_version": self.prompt_version,
+            "prompt_tokens": self.prompt_tokens,
+            "completion_tokens": self.completion_tokens,
             "entities": [e.to_dict() for e in self.entities],
         }
 
@@ -119,6 +123,9 @@ class LocalSemanticDetector:
                 response_format={"type": "json_object"},
             )
             raw = (resp.choices[0].message.content or "").strip()
+            usage = getattr(resp, "usage", None)
+            pt = int(getattr(usage, "prompt_tokens", 0) or 0)
+            ct = int(getattr(usage, "completion_tokens", 0) or 0)
         except Exception as exc:  # 连接失败、超时、服务未启动等
             kind = type(exc).__name__
             status = "timeout" if "Timeout" in kind or "timeout" in str(exc).lower() else "unavailable"
@@ -144,6 +151,8 @@ class LocalSemanticDetector:
             latency_ms=latency,
             prompt_version=self.prompt_version,
             raw_output=raw,
+            prompt_tokens=pt,
+            completion_tokens=ct,
         )
 
     # ------------------------------------------------------------------

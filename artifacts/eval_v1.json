@@ -5,7 +5,9 @@
   "postprocess": false,
   "sample_count": 12,
   "model_calls": 12,
-  "avg_latency_ms": 455.6,
+  "prompt_tokens": 1455,
+  "completion_tokens": 290,
+  "avg_latency_ms": 432.8,
   "per_type": {
     "PHONE": {
       "tp": 3,
@@ -135,7 +137,7 @@
       ],
       "false_positive": [],
       "missed": [],
-      "latency_ms": 1959.3,
+      "latency_ms": 1776.2,
       "semantic_status": "ok",
       "tp": 4
     },
@@ -190,7 +192,7 @@
           "text": "张伟"
         }
       ],
-      "latency_ms": 411.9,
+      "latency_ms": 317.7,
       "semantic_status": "ok",
       "tp": 2
     },
@@ -233,7 +235,7 @@
         }
       ],
       "missed": [],
-      "latency_ms": 288.0,
+      "latency_ms": 299.3,
       "semantic_status": "ok",
       "tp": 1
     },
@@ -277,7 +279,7 @@
       ],
       "false_positive": [],
       "missed": [],
-      "latency_ms": 337.1,
+      "latency_ms": 327.0,
       "semantic_status": "ok",
       "tp": 2
     },
@@ -317,7 +319,7 @@
         }
       ],
       "missed": [],
-      "latency_ms": 329.8,
+      "latency_ms": 303.6,
       "semantic_status": "ok",
       "tp": 0
     },
@@ -376,7 +378,7 @@
       ],
       "false_positive": [],
       "missed": [],
-      "latency_ms": 349.7,
+      "latency_ms": 409.6,
       "semantic_status": "ok",
       "tp": 3
     },
@@ -388,7 +390,7 @@
       "predicted": [],
       "false_positive": [],
       "missed": [],
-      "latency_ms": 170.1,
+      "latency_ms": 139.9,
       "semantic_status": "invalid_output",
       "tp": 0
     },
@@ -438,7 +440,7 @@
           "text": "安徽省芜湖市弋江区花津南路 8 号"
         }
       ],
-      "latency_ms": 420.2,
+      "latency_ms": 422.9,
       "semantic_status": "ok",
       "tp": 1
     },
@@ -496,7 +498,7 @@
         }
       ],
       "missed": [],
-      "latency_ms": 333.8,
+      "latency_ms": 358.6,
       "semantic_status": "ok",
       "tp": 2
     },
@@ -570,7 +572,7 @@
       ],
       "false_positive": [],
       "missed": [],
-      "latency_ms": 458.3,
+      "latency_ms": 452.4,
       "semantic_status": "ok",
       "tp": 4
     },
@@ -582,7 +584,7 @@
       "predicted": [],
       "false_positive": [],
       "missed": [],
-      "latency_ms": 193.6,
+      "latency_ms": 165.6,
       "semantic_status": "ok",
       "tp": 0
     },
@@ -594,7 +596,7 @@
       "predicted": [],
       "false_positive": [],
       "missed": [],
-      "latency_ms": 215.0,
+      "latency_ms": 220.2,
       "semantic_status": "ok",
       "tp": 0
     }

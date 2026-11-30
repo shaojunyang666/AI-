@@ -105,6 +105,8 @@ def run_pipeline(text: str, use_semantic: bool = True,
         det = detector or LocalSemanticDetector()
         sem: SemanticResult = det.detect(text)
         latency["semantic_ms"] = round(sem.latency_ms, 1)
+        latency["prompt_tokens"] = sem.prompt_tokens
+        latency["completion_tokens"] = sem.completion_tokens
         result.semantic_status = sem.status
         if sem.status != "ok":
             warnings.append(f"语义模型不可用（{sem.status}）：{sem.detail}，已降级为规则模式")

@@ -54,10 +54,11 @@ def predict_baseline(text: str) -> list[dict]:
             for c in RuleDetector().detect(text)]
 
 
-def predict_prototype(text: str, detector: LocalSemanticDetector, postprocess: bool = True) -> tuple[list[dict], str]:
+def predict_prototype(text: str, detector: LocalSemanticDetector, postprocess: bool = True) -> tuple[list[dict], str, tuple[int, int]]:
     """与 Web 应用使用同一条流水线，保证评测结果与线上行为一致。"""
     res = run_pipeline(text, use_semantic=True, detector=detector, postprocess=postprocess)
-    return res.entities, res.semantic_status
+    usage = (res.latency_ms.get("prompt_tokens", 0), res.latency_ms.get("completion_tokens", 0))
+    return res.entities, res.semantic_status, usage
 
 
 def score(preds: list[dict], golds: list[tuple[str, int, int]]) -> tuple[dict, list[dict]]:
@@ -93,6 +94,8 @@ def main() -> None:
     records = []
     total_latency = 0.0
     model_calls = 0
+    total_prompt_tokens = 0
+    total_completion_tokens = 0
 
     for s in samples:
         golds = gold_spans(s)
@@ -101,8 +104,10 @@ def main() -> None:
         if args.version == "baseline":
             preds = predict_baseline(s["text"])
         else:
-            preds, sem_status = predict_prototype(s["text"], detector, postprocess=not args.no_postprocess)
+            preds, sem_status, usage = predict_prototype(s["text"], detector, postprocess=not args.no_postprocess)
             model_calls += 1
+            total_prompt_tokens += usage[0]
+            total_completion_tokens += usage[1]
         elapsed = (time.perf_counter() - t0) * 1000
         total_latency += elapsed
 
@@ -153,6 +158,8 @@ def main() -> None:
         "postprocess": not args.no_postprocess,
         "sample_count": len(samples),
         "model_calls": model_calls,
+        "prompt_tokens": total_prompt_tokens,
+        "completion_tokens": total_completion_tokens,
         "avg_latency_ms": round(total_latency / len(samples), 1),
         "per_type": summary,
         "format_micro": micro(fmt),
