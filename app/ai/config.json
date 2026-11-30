@@ -1,4 +1,4 @@
-﻿{
+{
   "provider": "ollama-openai-compatible",
   "base_url": "http://127.0.0.1:11434/v1",
   "api_key": "ollama",
@@ -7,6 +7,5 @@
   "top_p": 0.9,
   "max_tokens": 512,
   "timeout_seconds": 60,
-  "prompt_version": "v1"
+  "prompt_version": "v2"
 }
-

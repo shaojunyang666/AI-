@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>AI 对话与文档隐私脱敏助手</title>
+<style>
+  :root{
+    --bg:#f5f7fa; --card:#ffffff; --ink:#1f2933; --muted:#64748b; --line:#e2e8f0;
+    --blue:#2563eb; --blue-soft:#e8f0fe; --amber:#b45309; --amber-soft:#fff7e6;
+    --red:#b91c1c; --red-soft:#fdecec; --green:#15803d; --green-soft:#e9f7ef;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"Microsoft YaHei","Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.6}
+  header{background:#fff;border-bottom:1px solid var(--line);padding:18px 32px;display:flex;
+         align-items:center;justify-content:space-between}
+  header h1{margin:0;font-size:19px;letter-spacing:.5px}
+  header .sub{color:var(--muted);font-size:12.5px;margin-top:2px}
+  .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
+        background:#f8fafc;border-radius:999px;padding:4px 12px;color:var(--muted);font-size:12.5px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+  main{max-width:1180px;margin:0 auto;padding:22px 24px 60px}
+  .steps{display:flex;gap:10px;margin-bottom:18px}
+  .step{flex:1;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;
+        color:var(--muted);font-size:13px;display:flex;gap:10px;align-items:center}
+  .step b{display:inline-flex;width:22px;height:22px;border-radius:50%;background:#eef2f7;
+          color:var(--muted);align-items:center;justify-content:center;font-size:12px}
+  .step.active{border-color:#bfd3fb;background:#f7faff;color:var(--ink)}
+  .step.active b{background:var(--blue);color:#fff}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:16px}
+  .card h2{margin:0 0 10px;font-size:14.5px;font-weight:600}
+  textarea{width:100%;min-height:150px;resize:vertical;border:1px solid var(--line);border-radius:8px;
+           padding:12px;font:inherit;line-height:1.7;outline:none}
+  textarea:focus{border-color:#9dbcf8;box-shadow:0 0 0 3px rgba(37,99,235,.08)}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .grow{flex:1}
+  button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;
+         padding:8px 16px;font:inherit;cursor:pointer}
+  button:hover{border-color:#c7d2e4}
+  button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  button.primary:hover{background:#1d4ed8}
+  button.ghost{color:var(--muted)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .meta{color:var(--muted);font-size:12.5px}
+  .banner{border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:13px;display:flex;gap:8px}
+  .banner.warn{background:var(--amber-soft);border:1px solid #f2d59b;color:var(--amber)}
+  .banner.err{background:var(--red-soft);border:1px solid #f3c1c1;color:var(--red)}
+  .banner.ok{background:var(--green-soft);border:1px solid #bfe3cd;color:var(--green)}
+  .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+  .doc{background:#fbfcfe;border:1px solid var(--line);border-radius:8px;padding:14px;
+       font-size:13.5px;line-height:2.0;white-space:pre-wrap;max-height:420px;overflow:auto}
+  mark{border-radius:3px;padding:1px 2px;background:#ffe9a8}
+  mark.PERSON{background:#ffe1e6}
+  mark.ADDRESS{background:#dff3ea}
+  mark.PHONE{background:#e3edff}
+  mark.EMAIL{background:#efe3ff}
+  mark.ID_CARD{background:#ffeacc}
+  .cand{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:#fff}
+  .cand .top{display:flex;align-items:center;gap:8px}
+  .tag{font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--blue-soft);color:#1e40af}
+  .tag.rule{background:#eef2f7;color:#475569}
+  .cand .val{font-weight:600;margin:4px 0 6px;font-size:13.5px}
+  .cand .ops{display:flex;gap:8px}
+  .cand.done{opacity:.62}
+  .cand.ignored{opacity:.5;text-decoration:line-through}
+  pre.out{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:14px;font-size:13px;
+          line-height:1.8;white-space:pre-wrap;margin:0;max-height:280px;overflow:auto;
+          font-family:"Consolas","Microsoft YaHei",monospace}
+  .stat{display:flex;gap:22px;margin:10px 0 4px}
+  .stat div{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-width:96px}
+  .stat b{display:block;font-size:17px}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>AI 对话与文档隐私脱敏助手</h1>
+    <div class="sub">本地处理 · 人工复核 · 一致占位符替换</div>
+  </div>
+  <div class="pill" id="modelPill"><span class="dot"></span>本地模型 qwen2.5:1.5b · 已就绪</div>
+</header>
+
+<main>
+  <div class="steps">
+    <div class="step active" id="step1"><b>1</b>输入文本</div>
+    <div class="step" id="step2"><b>2</b>检测与人工复核</div>
+    <div class="step" id="step3"><b>3</b>预览与导出</div>
+  </div>
+
+  <div id="bannerArea"></div>
+
+  <section class="card" id="inputCard">
+    <h2>待处理文本</h2>
+    <textarea id="text" placeholder="把需要分享的聊天记录、邮件或文档内容粘贴到这里……"></textarea>
+    <div class="row" style="margin-top:10px">
+      <span class="meta" id="counter">0 字</span>
+      <span class="grow"></span>
+      <button class="ghost" id="sampleBtn">填入示例</button>
+      <button class="ghost" id="cancelBtn" disabled>取消任务</button>
+      <button class="primary" id="detectBtn">开始检测</button>
+    </div>
+  </section>
+
+  <section id="reviewArea" class="hidden">
+    <div class="card">
+      <h2>检测结果 <span class="meta" id="modeInfo"></span></h2>
+      <div class="stat">
+        <div><b id="stTotal">0</b><span class="meta">候选总数</span></div>
+        <div><b id="stAi">0</b><span class="meta">AI 语义候选</span></div>
+        <div><b id="stPending">0</b><span class="meta">待确认</span></div>
+        <div><b id="stMs">0</b><span class="meta">耗时(ms)</span></div>
+      </div>
+      <div class="grid" style="margin-top:14px">
+        <div>
+          <div class="meta" style="margin-bottom:6px">原文（高亮为候选片段）</div>
+          <div class="doc" id="docView"></div>
+        </div>
+        <div>
+          <div class="row" style="margin-bottom:8px">
+            <span class="meta">候选项</span><span class="grow"></span>
+            <button class="ghost" id="confirmAll">全部确认</button>
+            <button class="ghost" id="ignoreAll">全部忽略</button>
+          </div>
+          <div id="candList" style="max-height:420px;overflow:auto"></div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <span class="meta">确认或忽略全部候选项后才能导出。</span>
+        <span class="grow"></span>
+        <button class="primary" id="exportBtn" disabled>生成脱敏结果</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="exportArea" class="hidden">
+    <div class="card">
+      <h2>脱敏结果</h2>
+      <div class="stat">
+        <div><b id="exCount">0</b><span class="meta">替换数量</span></div>
+        <div><b id="exIgnored">0</b><span class="meta">已忽略</span></div>
+        <div><b id="exFile">-</b><span class="meta">保存文件</span></div>
+      </div>
+      <pre class="out" id="outText" style="margin-top:12px"></pre>
+      <div class="row" style="margin-top:12px">
+        <span class="meta">原文件未被修改，结果保存为新的 TXT 副本。</span>
+        <span class="grow"></span>
+        <button id="restartBtn">再处理一份</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const SAMPLE = "请把这份材料转给王老师，他的手机号是 13800138000，邮箱 wang@example.com。" +
+  "材料里提到李静住在安徽省芜湖市镜湖区北京路 12 号，身份证号 11010519491231002X。" +
+  "另外，张伟说下周还会再联系一次。";
+
+const $ = (id) => document.getElementById(id);
+const state = { taskId: null, data: null, busy: false };
+
+const TYPE_LABEL = { PERSON:"姓名", ADDRESS:"地址", PHONE:"手机号", EMAIL:"邮箱", ID_CARD:"身份证号" };
+
+function banner(text, kind) {
+  const box = document.createElement("div");
+  box.className = "banner " + kind;
+  box.textContent = text;
+  $("bannerArea").appendChild(box);
+  return box;
+}
+function clearBanners() { $("bannerArea").innerHTML = ""; }
+
+async function api(path, options) {
+  const res = await fetch(path, Object.assign({ headers: { "Content-Type": "application/json" } }, options));
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const err = data.error || { code: "ERROR", message: "请求失败" };
+    const e = new Error(err.message); e.code = err.code; throw e;
+  }
+  return data;
+}
+
+function setStep(n) {
+  [1,2,3].forEach(i => $("step" + i).classList.toggle("active", i <= n));
+}
+function refreshCounter() { $("counter").textContent = $("text").value.length + " 字"; }
+
+$("text").addEventListener("input", refreshCounter);
+$("sampleBtn").onclick = () => { $("text").value = SAMPLE; refreshCounter(); };
+
+$("detectBtn").onclick = async () => {
+  if (state.busy) return;
+  clearBanners();
+  const text = $("text").value.trim();
+  state.busy = true; $("detectBtn").disabled = true; $("detectBtn").textContent = "检测中…";
+  try {
+    const created = await api("/api/tasks", { method: "POST", body: JSON.stringify({ text }) });
+    state.taskId = created.task_id;
+    $("cancelBtn").disabled = false;
+    const data = await api(`/api/tasks/${state.taskId}/detect`, { method: "POST", body: JSON.stringify({ use_semantic: true }) });
+    state.data = data;
+    render(data);
+    setStep(2);
+    $("reviewArea").classList.remove("hidden");
+    $("reviewArea").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (e) {
+    banner(e.message + (e.code ? "（" + e.code + "）" : ""), "err");
+    setStep(1);
+  } finally {
+    state.busy = false; $("detectBtn").disabled = false; $("detectBtn").textContent = "开始检测";
+  }
+};
+
+$("cancelBtn").onclick = async () => {
+  if (!state.taskId) return;
+  try {
+    await api(`/api/tasks/${state.taskId}/cancel`, { method: "POST" });
+    banner("任务已取消，本次检测结果不会再被使用。", "warn");
+    $("reviewArea").classList.add("hidden");
+    setStep(1);
+  } catch (e) { banner(e.message, "err"); }
+};
+
+function render(data) {
+  const ents = data.entities || [];
+  $("modeInfo").textContent = data.mode === "rules_only" ? "（规则模式）" : "（规则 + 本地模型）";
+  $("stTotal").textContent = ents.length;
+  $("stAi").textContent = ents.filter(e => e.source === "local_llm").length;
+  $("stPending").textContent = ents.filter(e => e.status === "pending").length;
+  $("stMs").textContent = Math.round(data.duration_ms || 0);
+
+  (data.warnings || []).forEach(w => banner(w, "warn"));
+  if (!ents.length) banner("未检测到候选项。这只说明没有命中当前规则和模型，不代表文档绝对安全，请人工再检查一遍。", "ok");
+
+  // 原文高亮
+  const esc = (s) => s.replace(/[&<>]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;" }[c]));
+  let html = "", cursor = 0;
+  ents.slice().sort((a,b) => a.start - b.start).forEach(e => {
+    if (e.start < cursor) return;
+    html += esc(data.text.slice(cursor, e.start));
+    html += `<mark class="${e.type}" title="${TYPE_LABEL[e.type] || e.type}">${esc(data.text.slice(e.start, e.end))}</mark>`;
+    cursor = e.end;
+  });
+  html += esc(data.text.slice(cursor));
+  $("docView").innerHTML = html;
+
+  // 候选项列表
+  const list = $("candList"); list.innerHTML = "";
+  ents.forEach(e => {
+    const el = document.createElement("div");
+    el.className = "cand " + (e.status === "confirmed" ? "done" : e.status === "ignored" ? "ignored" : "");
+    el.innerHTML = `
+      <div class="top">
+        <span class="tag ${e.source === "rule" ? "rule" : ""}">${TYPE_LABEL[e.type] || e.type}</span>
+        <span class="meta">${e.source === "rule" ? "规则" : "本地模型"} · 置信度 ${Number(e.confidence).toFixed(2)}</span>
+        <span class="grow"></span>
+        <span class="meta">${e.status === "pending" ? "待确认" : e.status === "confirmed" ? "已确认" : "已忽略"}</span>
+      </div>
+      <div class="val">${e.text.replace(/[&<>]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;" }[c]))}</div>
+      <div class="ops">
+        <button class="primary" data-act="confirmed" data-id="${e.id}">确认替换</button>
+        <button data-act="ignored" data-id="${e.id}">忽略</button>
+      </div>`;
+    list.appendChild(el);
+  });
+  list.querySelectorAll("button[data-act]").forEach(btn => {
+    btn.onclick = () => patchEntity(btn.dataset.id, btn.dataset.act);
+  });
+  $("exportBtn").disabled = ents.some(e => e.status === "pending");
+}
+
+async function patchEntity(id, status) {
+  try {
+    const data = await api(`/api/tasks/${state.taskId}/entities/${id}`, { method: "PATCH", body: JSON.stringify({ status }) });
+    state.data = data; render(data);
+  } catch (e) { banner(e.message, "err"); }
+}
+
+$("confirmAll").onclick = async () => {
+  for (const e of (state.data.entities || [])) if (e.status === "pending") await patchEntity(e.id, "confirmed");
+};
+$("ignoreAll").onclick = async () => {
+  for (const e of (state.data.entities || [])) if (e.status === "pending") await patchEntity(e.id, "ignored");
+};
+
+$("exportBtn").onclick = async () => {
+  try {
+    const data = await api(`/api/tasks/${state.taskId}/export`, { method: "POST", body: JSON.stringify({ filename: "脱敏结果" }) });
+    $("exCount").textContent = data.replacement_count;
+    $("exIgnored").textContent = data.ignored_count;
+    $("exFile").textContent = data.file;
+    $("outText").textContent = data.export_text;
+    $("exportArea").classList.remove("hidden");
+    setStep(3);
+    banner("导出完成，原文件未被覆盖。", "ok");
+    $("exportArea").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (e) { banner(e.message, "err"); }
+};
+
+$("restartBtn").onclick = () => location.href = "/";
+
+/* ---- 演示/截图模式：?demo=review|fallback|export|error ---- */
+async function demo() {
+  const mode = new URLSearchParams(location.search).get("demo");
+  if (!mode) return;
+  if (mode === "error") {
+    $("text").value = "   ";
+    refreshCounter();
+    $("detectBtn").click();
+    return;
+  }
+  if (mode === "input") {
+    $("text").value = SAMPLE;
+    refreshCounter();
+    return;
+  }
+  $("text").value = SAMPLE; refreshCounter();
+  if (mode === "fallback") {
+    $("modelPill").innerHTML = '<span class="dot" style="background:#b45309"></span>语义模型不可用 · 规则模式';
+  }
+  if (mode === "export" || mode === "fallback") {
+    // 导出演示：检测后自动全部确认并导出
+    const originalRender = render;
+    window.__autoExport = true;
+  }
+  $("detectBtn").click();
+  if (mode === "review") {
+    setTimeout(() => { if (state.data) $("reviewArea").scrollIntoView(); }, 1500);
+  }
+  if (mode === "export") {
+    const timer = setInterval(async () => {
+      if (state.data && state.data.entities) {
+        clearInterval(timer);
+        await $("confirmAll").onclick();
+        setTimeout(() => $("exportBtn").click(), 400);
+      }
+    }, 300);
+  }
+}
+demo();
+</script>
+</body>
+</html>

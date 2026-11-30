@@ -1,10 +1,16 @@
-"""实验7 原型流水线（初版）：规则检测 + 本地模型语义检测，只做重叠去重。"""
+"""实验7 原型流水线：规则检测 + 本地模型语义检测 + 程序侧结果校验。"""
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 
 from app.detectors.rule_detector import RuleDetector
 from app.ai.semantic_detector import LocalSemanticDetector, SemanticResult
+
+# 单独的称谓、代词不构成姓名
+PERSON_STOPWORDS = {"老师", "经理", "先生", "女士", "同学", "医生", "他", "她", "它", "本人", "对方"}
+# 地址必须出现门牌、楼栋或道路等可定位信息，避免把机构名、普通地名当作地址
+ADDRESS_CUE = re.compile(r"[0-9０-９]|号|室|楼|栋|单元|小区|街|路|巷|村|镇")
 
 
 @dataclass
@@ -16,7 +22,63 @@ class PipelineResult:
     semantic_status: str = "n/a"
 
 
+def _accept(entity_type: str, text: str) -> bool:
+    """程序侧校验：不信任模型给出的类型，按项目规则再筛一遍。"""
+    if entity_type == "PERSON":
+        return len(text) >= 2 and text not in PERSON_STOPWORDS and bool(re.search(r"[\u4e00-\u9fa5A-Za-z]", text))
+    if entity_type == "ADDRESS":
+        return len(text) >= 5 and bool(ADDRESS_CUE.search(text))
+    return True
+
+
+def _expand_occurrences(text: str, entity: dict, taken: list[tuple[int, int]]) -> list[dict]:
+    """同一实体在文中多次出现时补齐全部跨度，保证替换一致。"""
+    value = text[entity["start"]:entity["end"]]
+    if not value:
+        return [entity]
+    spans = []
+    start = 0
+    while True:
+        pos = text.find(value, start)
+        if pos < 0:
+            break
+        end = pos + len(value)
+        if not any(pos < t_end and end > t_start for t_start, t_end in taken):
+            spans.append({**entity, "start": pos, "end": end})
+            taken.append((pos, end))
+        start = pos + len(value)
+    return spans or [entity]
+
+
 def merge(text: str, rule_entities: list, llm_entities: list) -> tuple[list[dict], list[str]]:
+    """规则结果优先；模型结果先经过程序校验，再与规则结果合并。"""
+    merged: list[dict] = []
+    notes: list[str] = []
+    taken: list[tuple[int, int]] = []
+
+    for e in rule_entities:
+        merged.append({"type": e.type, "start": e.start, "end": e.end,
+                       "confidence": e.confidence, "source": "rule"})
+        taken.append((e.start, e.end))
+
+    for e in llm_entities:
+        value = text[e.start:e.end]
+        if any(e.start < t_end and e.end > t_start for t_start, t_end in taken):
+            continue
+        if not _accept(e.type, value):
+            notes.append(f"候选 {e.type}「{value}」未通过程序校验，已丢弃")
+            continue
+        base = {"type": e.type, "start": e.start, "end": e.end,
+                "confidence": e.confidence, "source": "local_llm"}
+        for span in _expand_occurrences(text, base, taken):
+            merged.append(span)
+
+    merged.sort(key=lambda x: (x["start"], x["end"]))
+    return merged, notes
+
+
+def _simple_merge(text: str, rule_entities: list, llm_entities: list) -> tuple[list[dict], list[str]]:
+    """初版做法：只做重叠去重，不做程序侧校验和重复实体补齐。"""
     merged: list[dict] = []
     for e in rule_entities:
         merged.append({"type": e.type, "start": e.start, "end": e.end,
@@ -30,7 +92,9 @@ def merge(text: str, rule_entities: list, llm_entities: list) -> tuple[list[dict
     return merged, []
 
 
-def run_pipeline(text: str, use_semantic: bool = True, detector: LocalSemanticDetector | None = None) -> PipelineResult:
+def run_pipeline(text: str, use_semantic: bool = True,
+                 detector: LocalSemanticDetector | None = None,
+                 postprocess: bool = True) -> PipelineResult:
     rule = RuleDetector().detect(text)
     warnings: list[str] = []
     latency: dict = {}
@@ -47,10 +111,16 @@ def run_pipeline(text: str, use_semantic: bool = True, detector: LocalSemanticDe
             result.mode = "rules_only"
         else:
             llm_entities = sem.entities
+            for e in sem.entities:
+                if e.confidence < 0.6:
+                    warnings.append(f"低置信度候选（{e.type}），需人工确认")
     else:
         result.mode = "rules_only"
 
-    result.entities, notes = merge(text, rule, llm_entities)
+    if postprocess:
+        result.entities, notes = merge(text, rule, llm_entities)
+    else:
+        result.entities, notes = _simple_merge(text, rule, llm_entities)
     warnings.extend(notes)
     result.warnings = warnings
     result.latency_ms = latency
