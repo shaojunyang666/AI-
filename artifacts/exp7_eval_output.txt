@@ -1,0 +1,11 @@
+﻿version=v2 model=qwen2.5:1.5b samples=12 calls=12
+类型          TP  FP  FN      P      R     F1
+PHONE        3   1   0  0.750  1.000  0.857
+EMAIL        3   0   0  1.000  1.000  1.000
+ID_CARD      1   0   0  1.000  1.000  1.000
+PERSON       9   0   1  1.000  0.900  0.947
+ADDRESS      5   0   0  1.000  1.000  1.000
+格式类 micro: P=0.875 R=1.000 F1=0.933
+语义类 micro: P=1.000 R=0.933 F1=0.966
+平均耗时 592.5 ms/样本
+saved artifacts/eval_v2.json

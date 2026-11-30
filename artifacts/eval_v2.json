@@ -7,7 +7,7 @@
   "model_calls": 12,
   "prompt_tokens": 5811,
   "completion_tokens": 544,
-  "avg_latency_ms": 602.0,
+  "avg_latency_ms": 592.5,
   "per_type": {
     "PHONE": {
       "tp": 3,
@@ -137,7 +137,7 @@
       ],
       "false_positive": [],
       "missed": [],
-      "latency_ms": 2367.5,
+      "latency_ms": 2238.0,
       "semantic_status": "ok",
       "tp": 4
     },
@@ -196,7 +196,7 @@
       ],
       "false_positive": [],
       "missed": [],
-      "latency_ms": 492.3,
+      "latency_ms": 488.2,
       "semantic_status": "ok",
       "tp": 3
     },
@@ -225,7 +225,7 @@
       ],
       "false_positive": [],
       "missed": [],
-      "latency_ms": 387.7,
+      "latency_ms": 412.0,
       "semantic_status": "ok",
       "tp": 1
     },
@@ -269,7 +269,7 @@
       ],
       "false_positive": [],
       "missed": [],
-      "latency_ms": 406.5,
+      "latency_ms": 412.8,
       "semantic_status": "ok",
       "tp": 2
     },
@@ -281,7 +281,7 @@
       "predicted": [],
       "false_positive": [],
       "missed": [],
-      "latency_ms": 406.0,
+      "latency_ms": 385.6,
       "semantic_status": "ok",
       "tp": 0
     },
@@ -340,7 +340,7 @@
       ],
       "false_positive": [],
       "missed": [],
-      "latency_ms": 495.8,
+      "latency_ms": 486.6,
       "semantic_status": "ok",
       "tp": 3
     },
@@ -352,7 +352,7 @@
       "predicted": [],
       "false_positive": [],
       "missed": [],
-      "latency_ms": 420.3,
+      "latency_ms": 430.1,
       "semantic_status": "ok",
       "tp": 0
     },
@@ -407,7 +407,7 @@
           "text": "赵敏"
         }
       ],
-      "latency_ms": 559.5,
+      "latency_ms": 560.8,
       "semantic_status": "ok",
       "tp": 2
     },
@@ -465,7 +465,7 @@
         }
       ],
       "missed": [],
-      "latency_ms": 436.3,
+      "latency_ms": 428.3,
       "semantic_status": "ok",
       "tp": 2
     },
@@ -539,7 +539,7 @@
       ],
       "false_positive": [],
       "missed": [],
-      "latency_ms": 545.5,
+      "latency_ms": 600.5,
       "semantic_status": "ok",
       "tp": 4
     },
@@ -551,7 +551,7 @@
       "predicted": [],
       "false_positive": [],
       "missed": [],
-      "latency_ms": 403.3,
+      "latency_ms": 398.0,
       "semantic_status": "ok",
       "tp": 0
     },
@@ -563,7 +563,7 @@
       "predicted": [],
       "false_positive": [],
       "missed": [],
-      "latency_ms": 303.6,
+      "latency_ms": 268.8,
       "semantic_status": "ok",
       "tp": 0
     }

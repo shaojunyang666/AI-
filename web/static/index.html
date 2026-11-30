@@ -260,13 +260,16 @@ function render(data) {
       <div class="ops">
         <button class="primary" data-act="confirmed" data-id="${e.id}">确认替换</button>
         <button data-act="ignored" data-id="${e.id}">忽略</button>
+        ${e.status === "ignored" ? '<span class="meta">已忽略，导出前仍可点“确认替换”改回</span>' : ''}
       </div>`;
     list.appendChild(el);
   });
   list.querySelectorAll("button[data-act]").forEach(btn => {
     btn.onclick = () => patchEntity(btn.dataset.id, btn.dataset.act);
   });
-  $("exportBtn").disabled = ents.some(e => e.status === "pending");
+  const pending = ents.some(e => e.status === "pending");
+  $("exportBtn").disabled = pending;
+  $("exportBtn").title = pending ? "请先确认或忽略全部候选项" : "生成脱敏副本";
 }
 
 async function patchEntity(id, status) {

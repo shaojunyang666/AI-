@@ -1,0 +1,7 @@
+﻿mode: rules_and_local_llm
+entities:
+  - PERSON   [  8, 11) conf=0.95 source=local_llm 王老师
+  - PHONE    [ 19, 30) conf=0.99 source=rule      13800138000
+  - ADDRESS  [ 40, 57) conf=0.90 source=local_llm 安徽省芜湖市镜湖区北京路 12 号
+latency_ms: {'semantic_ms': 1693.4, 'prompt_tokens': 503, 'completion_tokens': 46}
+json: [{"type": "PERSON", "start": 8, "end": 11, "confidence": 0.95, "source": "local_llm"}, {"type": "PHONE", "start": 19, "end": 30, "confidence": 0.99, "source": "rule"}, {"type": "ADDRESS", "start": 40, "end": 57, "confidence": 0.9, "source": "local_llm"}]
