@@ -1,0 +1,6 @@
+{"ts": "2026-11-09T10:38:59.118", "level": "INFO", "event": "run_started", "run_id": "c866c0471f", "task_id": "85f1678dd461", "text_length": 74, "instruction": "检测并脱敏手机号、邮箱、身份证号"}
+{"ts": "2026-11-09T10:38:59.118", "level": "INFO", "event": "tool_executed", "run_id": "c866c0471f", "step": 1, "tool": "detect_entities", "args": {"task_id": "85f1678dd461"}, "ok": true, "error_code": null, "duration_ms": 0.05}
+{"ts": "2026-11-09T10:38:59.118", "level": "INFO", "event": "step_finished", "run_id": "c866c0471f", "step": 1, "tool_count": 1, "duration_ms": 0.02}
+{"ts": "2026-11-09T10:38:59.118", "level": "INFO", "event": "tool_executed", "run_id": "c866c0471f", "step": 2, "tool": "apply_redaction", "args": {"task_id": "85f1678dd461", "entity_ids": ["e1", "e2", "e3"]}, "ok": false, "error_code": "[密钥]", "duration_ms": 0.02}
+{"ts": "2026-11-09T10:38:59.118", "level": "INFO", "event": "step_finished", "run_id": "c866c0471f", "step": 2, "tool_count": 1, "duration_ms": 0.02}
+{"ts": "2026-11-09T10:38:59.118", "level": "INFO", "event": "run_finished", "run_id": "c866c0471f", "task_id": "85f1678dd461", "stop_reason": "final_answer", "steps": 3, "duration_ms": 3.11, "success_check": false, "check_reason": "未生成脱敏结果。", "status": "failed"}

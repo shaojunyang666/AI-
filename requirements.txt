@@ -1,0 +1,11 @@
+# 实验6：工具调用、Agent 与 Harness 实现依赖
+# 完整项目（实验4/5/6 累计）依赖如下。
+fastapi>=0.110
+uvicorn>=0.29
+openai>=1.40
+pydantic>=2.0
+jieba>=0.42
+rank-bm25>=0.2.2
+pytest>=8.0
+httpx>=0.27
+python-docx>=1.1

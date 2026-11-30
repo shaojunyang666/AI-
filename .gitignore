@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+logs/
+exports/
+artifacts/*.png
+.env
+.env.*
+!.env.example

@@ -1,0 +1,43 @@
+
+----- 运行结果（JSON）-----
+{
+  "run_id": "3ce1bec60a",
+  "task_id": "72762798da23",
+  "status": "failed",
+  "stop_reason": "max_steps",
+  "steps": 3,
+  "final_answer": null,
+  "success_check": false,
+  "check_reason": "未生成脱敏结果。",
+  "redacted_text": null,
+  "duration_ms": 3.99,
+  "tool_calls": [
+    {
+      "step": 1,
+      "name": "get_task_summary",
+      "args": {
+        "task_id": "72762798da23"
+      },
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "step": 2,
+      "name": "get_task_summary",
+      "args": {
+        "task_id": "72762798da23"
+      },
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "step": 3,
+      "name": "get_task_summary",
+      "args": {
+        "task_id": "72762798da23"
+      },
+      "ok": true,
+      "error_code": null
+    }
+  ]
+}

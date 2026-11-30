@@ -1,0 +1,168 @@
+{
+  "version": "1.0",
+  "description": "实验7 评测集：12 条虚构中文样例，覆盖正常、重复、信息不足、混淆负例与超出能力范围。",
+  "samples": [
+    {
+      "id": "S01",
+      "category": "正常",
+      "text": "联系人张伟，手机号 13800138000，邮箱 zhang@example.com，住址是安徽省芜湖市镜湖区北京路 12 号。",
+      "gold": [
+        {
+          "type": "PERSON",
+          "text": "张伟"
+        },
+        {
+          "type": "ADDRESS",
+          "text": "安徽省芜湖市镜湖区北京路 12 号"
+        },
+        {
+          "type": "PHONE",
+          "text": "13800138000"
+        },
+        {
+          "type": "EMAIL",
+          "text": "zhang@example.com"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "category": "重复实体",
+      "text": "张伟提交了材料，稍后请联系张伟，他的手机号是 13900139000。",
+      "gold": [
+        {
+          "type": "PERSON",
+          "text": "张伟",
+          "occurrences": 2
+        },
+        {
+          "type": "PHONE",
+          "text": "13900139000"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "category": "信息不足",
+      "text": "请把资料交给小王，他还住在原来的地方。",
+      "gold": [
+        {
+          "type": "PERSON",
+          "text": "小王"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "category": "称谓",
+      "text": "这件事需要问一下王老师，他已经把课程表发到邮箱 teacher@example.com。",
+      "gold": [
+        {
+          "type": "PERSON",
+          "text": "王老师"
+        },
+        {
+          "type": "EMAIL",
+          "text": "teacher@example.com"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "category": "混淆负例",
+      "text": "他最喜欢玩王者荣耀，周末常去芜湖市图书馆。",
+      "gold": []
+    },
+    {
+      "id": "S06",
+      "category": "正常",
+      "text": "身份证号 11010519491231002X，持证人李静，联系地址为软件园 3 号楼 502 室。",
+      "gold": [
+        {
+          "type": "ID_CARD",
+          "text": "11010519491231002X"
+        },
+        {
+          "type": "PERSON",
+          "text": "李静"
+        },
+        {
+          "type": "ADDRESS",
+          "text": "软件园 3 号楼 502 室"
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "category": "边界地址",
+      "text": "会议地点在安徽师范大学花津校区，具体教室另行通知。",
+      "gold": []
+    },
+    {
+      "id": "S08",
+      "category": "重复地址",
+      "text": "请寄到安徽省芜湖市弋江区花津南路 8 号，收件人赵敏；同一地址上次也寄过，还是安徽省芜湖市弋江区花津南路 8 号。",
+      "gold": [
+        {
+          "type": "PERSON",
+          "text": "赵敏"
+        },
+        {
+          "type": "ADDRESS",
+          "text": "安徽省芜湖市弋江区花津南路 8 号",
+          "occurrences": 2
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "category": "近似负例",
+      "text": "课程编号 13800138000，参加培训的是刘洋，他的邮箱是 liuyang@test.cn。",
+      "gold": [
+        {
+          "type": "PERSON",
+          "text": "刘洋"
+        },
+        {
+          "type": "EMAIL",
+          "text": "liuyang@test.cn"
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "category": "英文混排",
+      "text": "客户 Tom 的助理叫陈晨，电话 13700137000，地址是上海市浦东新区世纪大道 100 号。",
+      "gold": [
+        {
+          "type": "PERSON",
+          "text": "Tom"
+        },
+        {
+          "type": "PERSON",
+          "text": "陈晨"
+        },
+        {
+          "type": "ADDRESS",
+          "text": "上海市浦东新区世纪大道 100 号"
+        },
+        {
+          "type": "PHONE",
+          "text": "13700137000"
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "category": "只有称谓",
+      "text": "请老师帮忙看一下这份材料，经理那边已经确认过了。",
+      "gold": []
+    },
+    {
+      "id": "S12",
+      "category": "超出能力范围",
+      "text": "附件是一张扫描件，里面的内容需要人工查看。",
+      "gold": []
+    }
+  ]
+}

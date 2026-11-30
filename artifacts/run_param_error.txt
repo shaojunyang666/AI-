@@ -1,0 +1,57 @@
+
+========================================================
+即将执行工具 apply_redaction：
+  - e1 [手机号] -> 占位符 (原文值：13800138000)
+  - e2 [邮箱] -> 占位符 (原文值：zhang@example.com)
+  - e3 [身份证号] -> 占位符 (原文值：11010519491231002X)
+影响：任务内存中的正文将被替换，操作不可撤销。
+========================================================
+>>> 用户输入：y（同意执行）
+
+----- 运行结果（JSON）-----
+{
+  "run_id": "dc6b357466",
+  "task_id": "ffaad9e5aa01",
+  "status": "success",
+  "stop_reason": "final_answer",
+  "steps": 4,
+  "final_answer": "已完成检测与脱敏。",
+  "success_check": true,
+  "check_reason": "脱敏结果中未检出手机号、邮箱、身份证号，成功标准满足。",
+  "redacted_text": "联系人张伟，手机号[手机号 1]，邮箱[邮箱 1]，身份证号[身份证号 1]。张伟稍后会再次联系。",
+  "duration_ms": 3.83,
+  "tool_calls": [
+    {
+      "step": 1,
+      "name": "detect_entities",
+      "args": {
+        "task_id": "bad_id"
+      },
+      "ok": false,
+      "error_code": "TASK_NOT_FOUND"
+    },
+    {
+      "step": 2,
+      "name": "detect_entities",
+      "args": {
+        "task_id": "ffaad9e5aa01"
+      },
+      "ok": true,
+      "error_code": null
+    },
+    {
+      "step": 3,
+      "name": "apply_redaction",
+      "args": {
+        "task_id": "ffaad9e5aa01",
+        "entity_ids": [
+          "e1",
+          "e2",
+          "e3"
+        ]
+      },
+      "ok": true,
+      "error_code": null
+    }
+  ]
+}
