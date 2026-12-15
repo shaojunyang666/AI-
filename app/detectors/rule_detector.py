@@ -18,6 +18,13 @@ _PHONE_RE = re.compile(r"(?<!\d)1[3-9]\d{9}(?!\d)")
 _EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 # 身份证号：17 位数字 + 1 位数字或 X/x
 _ID_RE = re.compile(r"(?<!\d)\d{17}[\dXx](?!\d)")
+# 前面是编号类词的 11 位数字（如“课程编号 13800138000”）不是手机号
+_IDENTIFIER_BEFORE = re.compile(r"(?:课程编号|订单编号|订单号|工号|学号|员工编号|编号)\s*$")
+
+
+def _is_identifier_number(text: str, position: int) -> bool:
+    prefix = text[max(0, position - 12):position]
+    return bool(_IDENTIFIER_BEFORE.search(prefix))
 
 
 def _is_valid_id_card(number: str) -> bool:
@@ -65,6 +72,8 @@ class RuleDetector:
 
         if "PHONE" in types:
             for m in _PHONE_RE.finditer(text):
+                if _is_identifier_number(text, m.start()):
+                    continue
                 results.append(Candidate("PHONE", m.start(), m.end(), 0.99, "rule"))
 
         if "EMAIL" in types:
