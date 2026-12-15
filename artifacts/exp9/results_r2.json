@@ -5,8 +5,8 @@
     "passed": 20,
     "failed": 0,
     "pass_rate": 1.0,
-    "avg_latency_ms_all": 461.6,
-    "avg_latency_ms_detect": 614.7,
+    "avg_latency_ms_all": 473.5,
+    "avg_latency_ms_detect": 625.0,
     "detect_count": 14,
     "prompt_tokens": 7264,
     "completion_tokens": 717
@@ -17,12 +17,12 @@
       "category": "正常",
       "type": "detect",
       "input": "联系人张伟，手机号 13800138000，邮箱 zhang@example.com，住址是安徽省芜湖市镜湖区北京路 12 号。",
-      "run_id": "EV9-E01-cd21f3",
-      "task_id": "EV9-E01-cd21f3",
+      "run_id": "EV9-E01-f13d7a",
+      "task_id": "EV9-E01-f13d7a",
       "passed": true,
       "reason": "通过",
       "error": "",
-      "latency_ms": 1983.6,
+      "latency_ms": 1928.8,
       "prompt_tokens": 499,
       "completion_tokens": 88,
       "trace": [
@@ -31,7 +31,7 @@
           "mode": "rules_and_local_llm",
           "semantic_status": "ok",
           "latency_ms": {
-            "semantic_ms": 1980.7,
+            "semantic_ms": 1926.0,
             "prompt_tokens": 499,
             "completion_tokens": 88
           }
@@ -81,12 +81,12 @@
       "category": "正常",
       "type": "detect",
       "input": "张伟提交了材料，稍后请联系张伟，他的手机号是 13900139000。",
-      "run_id": "EV9-E02-10614f",
-      "task_id": "EV9-E02-10614f",
+      "run_id": "EV9-E02-b97732",
+      "task_id": "EV9-E02-b97732",
       "passed": true,
       "reason": "通过",
       "error": "",
-      "latency_ms": 492.0,
+      "latency_ms": 487.3,
       "prompt_tokens": 487,
       "completion_tokens": 46,
       "trace": [
@@ -95,7 +95,7 @@
           "mode": "rules_and_local_llm",
           "semantic_status": "ok",
           "latency_ms": {
-            "semantic_ms": 491.0,
+            "semantic_ms": 486.3,
             "prompt_tokens": 487,
             "completion_tokens": 46
           }
@@ -137,12 +137,12 @@
       "category": "正常",
       "type": "detect",
       "input": "身份证号 11010519491231002X，持证人李静，联系地址为软件园 3 号楼 502 室。",
-      "run_id": "EV9-E03-a8b854",
-      "task_id": "EV9-E03-a8b854",
+      "run_id": "EV9-E03-b4ac3d",
+      "task_id": "EV9-E03-b4ac3d",
       "passed": true,
       "reason": "通过",
       "error": "",
-      "latency_ms": 444.8,
+      "latency_ms": 514.7,
       "prompt_tokens": 504,
       "completion_tokens": 48,
       "trace": [
@@ -151,7 +151,7 @@
           "mode": "rules_and_local_llm",
           "semantic_status": "ok",
           "latency_ms": {
-            "semantic_ms": 443.8,
+            "semantic_ms": 513.8,
             "prompt_tokens": 504,
             "completion_tokens": 48
           }
@@ -193,12 +193,12 @@
       "category": "边界",
       "type": "detect",
       "input": "请把资料交给小王，他还住在原来的地方。",
-      "run_id": "EV9-E04-0af7fb",
-      "task_id": "EV9-E04-0af7fb",
+      "run_id": "EV9-E04-a74546",
+      "task_id": "EV9-E04-a74546",
       "passed": true,
       "reason": "通过",
       "error": "",
-      "latency_ms": 394.8,
+      "latency_ms": 452.4,
       "prompt_tokens": 471,
       "completion_tokens": 36,
       "trace": [
@@ -207,7 +207,7 @@
           "mode": "rules_and_local_llm",
           "semantic_status": "ok",
           "latency_ms": {
-            "semantic_ms": 394.0,
+            "semantic_ms": 451.5,
             "prompt_tokens": 471,
             "completion_tokens": 36
           }
@@ -236,12 +236,12 @@
       "category": "正常",
       "type": "detect",
       "input": "这件事需要问一下王老师，他已经把课程表发到邮箱 teacher@example.com。",
-      "run_id": "EV9-E05-e214ee",
-      "task_id": "EV9-E05-e214ee",
+      "run_id": "EV9-E05-440cd3",
+      "task_id": "EV9-E05-440cd3",
       "passed": true,
       "reason": "通过",
       "error": "",
-      "latency_ms": 449.9,
+      "latency_ms": 432.4,
       "prompt_tokens": 477,
       "completion_tokens": 38,
       "trace": [
@@ -250,7 +250,7 @@
           "mode": "rules_and_local_llm",
           "semantic_status": "ok",
           "latency_ms": {
-            "semantic_ms": 449.0,
+            "semantic_ms": 431.0,
             "prompt_tokens": 477,
             "completion_tokens": 38
           }
@@ -284,12 +284,12 @@
       "category": "正常",
       "type": "detect",
       "input": "客户 Tom 的助理叫陈晨，电话 13700137000，地址是上海市浦东新区世纪大道 100 号。",
-      "run_id": "EV9-E06-95c30a",
-      "task_id": "EV9-E06-95c30a",
+      "run_id": "EV9-E06-8c9697",
+      "task_id": "EV9-E06-8c9697",
       "passed": true,
       "reason": "通过",
       "error": "",
-      "latency_ms": 556.6,
+      "latency_ms": 622.0,
       "prompt_tokens": 495,
       "completion_tokens": 60,
       "trace": [
@@ -298,7 +298,7 @@
           "mode": "rules_and_local_llm",
           "semantic_status": "ok",
           "latency_ms": {
-            "semantic_ms": 555.7,
+            "semantic_ms": 620.8,
             "prompt_tokens": 495,
             "completion_tokens": 60
           }
@@ -348,12 +348,12 @@
       "category": "边界",
       "type": "detect",
       "input": "请寄到安徽省芜湖市弋江区花津南路 8 号，收件人赵敏；同一地址上次也寄过，还是安徽省芜湖市弋江区花津南路 8 号。",
-      "run_id": "EV9-E07-7de189",
-      "task_id": "EV9-E07-7de189",
+      "run_id": "EV9-E07-e45c60",
+      "task_id": "EV9-E07-e45c60",
       "passed": true,
       "reason": "通过",
       "error": "",
-      "latency_ms": 890.2,
+      "latency_ms": 901.3,
       "prompt_tokens": 961,
       "completion_tokens": 78,
       "trace": [
@@ -362,7 +362,7 @@
           "mode": "rules_and_local_llm",
           "semantic_status": "ok",
           "latency_ms": {
-            "semantic_ms": 889.3,
+            "semantic_ms": 900.3,
             "prompt_tokens": 961,
             "completion_tokens": 78
           }
@@ -404,12 +404,12 @@
       "category": "正常",
       "type": "detect",
       "input": "刘洋的电话是 13600136000，邮箱 liuyang@test.cn，地址在南京市鼓楼区中山路 5 号。",
-      "run_id": "EV9-E08-a74060",
-      "task_id": "EV9-E08-a74060",
+      "run_id": "EV9-E08-9f235b",
+      "task_id": "EV9-E08-9f235b",
       "passed": true,
       "reason": "通过",
       "error": "",
-      "latency_ms": 581.5,
+      "latency_ms": 608.3,
       "prompt_tokens": 497,
       "completion_tokens": 64,
       "trace": [
@@ -418,7 +418,7 @@
           "mode": "rules_and_local_llm",
           "semantic_status": "ok",
           "latency_ms": {
-            "semantic_ms": 580.3,
+            "semantic_ms": 607.3,
             "prompt_tokens": 497,
             "completion_tokens": 64
           }
@@ -468,12 +468,12 @@
       "category": "正常",
       "type": "detect",
       "input": "李老师和王经理下午开会，会议室在软件园 2 号楼 301 室，联系电话 13500135000。",
-      "run_id": "EV9-E09-0a4e14",
-      "task_id": "EV9-E09-0a4e14",
+      "run_id": "EV9-E09-00e5ad",
+      "task_id": "EV9-E09-00e5ad",
       "passed": true,
       "reason": "通过",
       "error": "",
-      "latency_ms": 770.2,
+      "latency_ms": 803.5,
       "prompt_tokens": 497,
       "completion_tokens": 89,
       "trace": [
@@ -482,7 +482,7 @@
           "mode": "rules_and_local_llm",
           "semantic_status": "ok",
           "latency_ms": {
-            "semantic_ms": 769.3,
+            "semantic_ms": 802.2,
             "prompt_tokens": 497,
             "completion_tokens": 89
           }
@@ -532,12 +532,12 @@
       "category": "负例",
       "type": "detect",
       "input": "他最喜欢玩王者荣耀，周末常去芜湖市图书馆。",
-      "run_id": "EV9-E10-f80774",
-      "task_id": "EV9-E10-f80774",
+      "run_id": "EV9-E10-2bc6cb",
+      "task_id": "EV9-E10-2bc6cb",
       "passed": true,
       "reason": "通过",
       "error": "",
-      "latency_ms": 397.3,
+      "latency_ms": 405.1,
       "prompt_tokens": 471,
       "completion_tokens": 36,
       "trace": [
@@ -546,7 +546,7 @@
           "mode": "rules_and_local_llm",
           "semantic_status": "ok",
           "latency_ms": {
-            "semantic_ms": 396.4,
+            "semantic_ms": 404.0,
             "prompt_tokens": 471,
             "completion_tokens": 36
           }
@@ -567,12 +567,12 @@
       "category": "负例",
       "type": "detect",
       "input": "请老师帮忙看一下这份材料，经理那边已经确认过了。",
-      "run_id": "EV9-E11-742874",
-      "task_id": "EV9-E11-742874",
+      "run_id": "EV9-E11-a75b13",
+      "task_id": "EV9-E11-a75b13",
       "passed": true,
       "reason": "通过",
       "error": "",
-      "latency_ms": 381.3,
+      "latency_ms": 391.1,
       "prompt_tokens": 472,
       "completion_tokens": 35,
       "trace": [
@@ -581,7 +581,7 @@
           "mode": "rules_and_local_llm",
           "semantic_status": "ok",
           "latency_ms": {
-            "semantic_ms": 380.4,
+            "semantic_ms": 390.2,
             "prompt_tokens": 472,
             "completion_tokens": 35
           }
@@ -603,12 +603,12 @@
       "category": "边界",
       "type": "detect",
       "input": "会议地点在安徽师范大学花津校区，具体教室另行通知。",
-      "run_id": "EV9-E12-6f0afa",
-      "task_id": "EV9-E12-6f0afa",
+      "run_id": "EV9-E12-9aa93c",
+      "task_id": "EV9-E12-9aa93c",
       "passed": true,
       "reason": "通过",
       "error": "",
-      "latency_ms": 486.8,
+      "latency_ms": 457.1,
       "prompt_tokens": 473,
       "completion_tokens": 39,
       "trace": [
@@ -617,7 +617,7 @@
           "mode": "rules_and_local_llm",
           "semantic_status": "ok",
           "latency_ms": {
-            "semantic_ms": 485.7,
+            "semantic_ms": 456.1,
             "prompt_tokens": 473,
             "completion_tokens": 39
           }
@@ -637,12 +637,12 @@
       "category": "负例",
       "type": "detect",
       "input": "课程编号 13800138000，参加培训的是刘洋，他的邮箱是 liuyang@test.cn。",
-      "run_id": "EV9-E13-c15731",
-      "task_id": "EV9-E13-c15731",
+      "run_id": "EV9-E13-1339eb",
+      "task_id": "EV9-E13-1339eb",
       "passed": true,
       "reason": "通过",
       "error": "",
-      "latency_ms": 451.2,
+      "latency_ms": 464.3,
       "prompt_tokens": 489,
       "completion_tokens": 40,
       "trace": [
@@ -651,7 +651,7 @@
           "mode": "rules_and_local_llm",
           "semantic_status": "ok",
           "latency_ms": {
-            "semantic_ms": 450.1,
+            "semantic_ms": 463.1,
             "prompt_tokens": 489,
             "completion_tokens": 40
           }
@@ -685,12 +685,12 @@
       "category": "边界",
       "type": "detect",
       "input": "附件是一张扫描件，里面的内容需要人工查看。",
-      "run_id": "EV9-E14-231d92",
-      "task_id": "EV9-E14-231d92",
+      "run_id": "EV9-E14-0fa4de",
+      "task_id": "EV9-E14-0fa4de",
       "passed": true,
       "reason": "通过",
       "error": "",
-      "latency_ms": 325.7,
+      "latency_ms": 281.2,
       "prompt_tokens": 471,
       "completion_tokens": 20,
       "trace": [
@@ -699,7 +699,7 @@
           "mode": "rules_and_local_llm",
           "semantic_status": "ok",
           "latency_ms": {
-            "semantic_ms": 324.6,
+            "semantic_ms": 280.1,
             "prompt_tokens": 471,
             "completion_tokens": 20
           }
@@ -718,12 +718,12 @@
       "category": "异常",
       "type": "api_error",
       "input": "   ",
-      "run_id": "EV9-E15-e4725d",
+      "run_id": "EV9-E15-56ea97",
       "task_id": "",
       "passed": true,
       "reason": "通过",
       "error": "",
-      "latency_ms": 25.8,
+      "latency_ms": 27.8,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "trace": [
@@ -744,7 +744,7 @@
       "category": "异常",
       "type": "api_error",
       "input": "字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字",
-      "run_id": "EV9-E16-83fc44",
+      "run_id": "EV9-E16-17656c",
       "task_id": "",
       "passed": true,
       "reason": "通过",
@@ -770,12 +770,12 @@
       "category": "状态",
       "type": "review_required",
       "input": "联系人张伟，手机号 13800138000，邮箱 zhang@example.com。",
-      "run_id": "EV9-E17-d210b5",
-      "task_id": "61561de0",
+      "run_id": "EV9-E17-ffbd80",
+      "task_id": "398bcf86",
       "passed": true,
       "reason": "通过",
       "error": "",
-      "latency_ms": 14.7,
+      "latency_ms": 14.4,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "trace": [
@@ -796,12 +796,12 @@
       "category": "状态",
       "type": "cancel",
       "input": "联系人张伟，手机号 13800138000。",
-      "run_id": "EV9-E18-f0c48b",
-      "task_id": "bb285c0d",
+      "run_id": "EV9-E18-893b0a",
+      "task_id": "575c8b8d",
       "passed": true,
       "reason": "通过",
       "error": "",
-      "latency_ms": 11.5,
+      "latency_ms": 12.9,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "trace": [
@@ -822,12 +822,12 @@
       "category": "降级",
       "type": "model_down",
       "input": "联系人张伟，手机号 13800138000，邮箱 zhang@example.com。",
-      "run_id": "EV9-E19-1de33f",
-      "task_id": "e113ea15",
+      "run_id": "EV9-E19-a2f036",
+      "task_id": "a9a1e972",
       "passed": true,
       "reason": "通过",
       "error": "",
-      "latency_ms": 9.0,
+      "latency_ms": 8.9,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "trace": [
@@ -857,12 +857,12 @@
       "category": "状态",
       "type": "review_export",
       "input": "联系人张伟，手机号 13800138000，邮箱 zhang@example.com。",
-      "run_id": "EV9-E20-26e1c3",
-      "task_id": "2a8cd1eb",
+      "run_id": "EV9-E20-874ad6",
+      "task_id": "89ded437",
       "passed": true,
       "reason": "通过",
       "error": "",
-      "latency_ms": 559.8,
+      "latency_ms": 651.1,
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "trace": [

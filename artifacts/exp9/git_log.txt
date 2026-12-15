@@ -1,0 +1,7 @@
+﻿407c679 (HEAD -> master) fix(exp9): 多句文本按句切分检测（第二轮优化）
+0407fe5 fix(exp9): 编号类数字不按手机号处理（第一轮优化）
+1d9a845 test(exp9): 20 条评测用例、评测脚本与基线结果
+f9ace77 docs: 实验7/实验8 报告与截图；补充忽略态提示与按钮说明
+006bba5 chore(exp7): 评测脚本记录模型 token 用量
+9da9f2c feat(exp7/exp8): 提示词v2与程序侧校验，接入Web集成层与端到端测试
+abfd6fa feat(exp7): 核心AI能力原型 v0.1（规则+本地模型，提示词v1）

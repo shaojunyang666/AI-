@@ -1,0 +1,627 @@
+{
+  "label": "baseline",
+  "times": 3,
+  "runs": [
+    {
+      "id": "E01",
+      "category": "正常",
+      "type": "detect",
+      "input": "联系人张伟，手机号 13800138000，邮箱 zhang@example.com，住址是安徽省芜湖市镜湖区北京路 12 号。",
+      "run_id": "EV9-E01-e34eac",
+      "task_id": "EV9-E01-e34eac",
+      "passed": true,
+      "reason": "通过",
+      "error": "",
+      "latency_ms": 1954.1,
+      "prompt_tokens": 499,
+      "completion_tokens": 88,
+      "trace": [
+        {
+          "step": "run_pipeline",
+          "mode": "rules_and_local_llm",
+          "semantic_status": "ok",
+          "latency_ms": {
+            "semantic_ms": 1951.0,
+            "prompt_tokens": 499,
+            "completion_tokens": 88
+          }
+        }
+      ],
+      "manual_judgement": "",
+      "mode": "rules_and_local_llm",
+      "semantic_status": "ok",
+      "warnings": [],
+      "output": [
+        {
+          "type": "PERSON",
+          "text": "张伟",
+          "start": 3,
+          "end": 5,
+          "confidence": 0.95,
+          "source": "local_llm"
+        },
+        {
+          "type": "PHONE",
+          "text": "13800138000",
+          "start": 10,
+          "end": 21,
+          "confidence": 0.99,
+          "source": "rule"
+        },
+        {
+          "type": "EMAIL",
+          "text": "zhang@example.com",
+          "start": 25,
+          "end": 42,
+          "confidence": 0.99,
+          "source": "rule"
+        },
+        {
+          "type": "ADDRESS",
+          "text": "安徽省芜湖市镜湖区北京路 12 号",
+          "start": 46,
+          "end": 63,
+          "confidence": 0.9,
+          "source": "local_llm"
+        }
+      ],
+      "repeat_index": 1
+    },
+    {
+      "id": "E01",
+      "category": "正常",
+      "type": "detect",
+      "input": "联系人张伟，手机号 13800138000，邮箱 zhang@example.com，住址是安徽省芜湖市镜湖区北京路 12 号。",
+      "run_id": "EV9-E01-bc3069",
+      "task_id": "EV9-E01-bc3069",
+      "passed": true,
+      "reason": "通过",
+      "error": "",
+      "latency_ms": 787.4,
+      "prompt_tokens": 499,
+      "completion_tokens": 88,
+      "trace": [
+        {
+          "step": "run_pipeline",
+          "mode": "rules_and_local_llm",
+          "semantic_status": "ok",
+          "latency_ms": {
+            "semantic_ms": 786.3,
+            "prompt_tokens": 499,
+            "completion_tokens": 88
+          }
+        }
+      ],
+      "manual_judgement": "",
+      "mode": "rules_and_local_llm",
+      "semantic_status": "ok",
+      "warnings": [],
+      "output": [
+        {
+          "type": "PERSON",
+          "text": "张伟",
+          "start": 3,
+          "end": 5,
+          "confidence": 0.95,
+          "source": "local_llm"
+        },
+        {
+          "type": "PHONE",
+          "text": "13800138000",
+          "start": 10,
+          "end": 21,
+          "confidence": 0.99,
+          "source": "rule"
+        },
+        {
+          "type": "EMAIL",
+          "text": "zhang@example.com",
+          "start": 25,
+          "end": 42,
+          "confidence": 0.99,
+          "source": "rule"
+        },
+        {
+          "type": "ADDRESS",
+          "text": "安徽省芜湖市镜湖区北京路 12 号",
+          "start": 46,
+          "end": 63,
+          "confidence": 0.9,
+          "source": "local_llm"
+        }
+      ],
+      "repeat_index": 2
+    },
+    {
+      "id": "E01",
+      "category": "正常",
+      "type": "detect",
+      "input": "联系人张伟，手机号 13800138000，邮箱 zhang@example.com，住址是安徽省芜湖市镜湖区北京路 12 号。",
+      "run_id": "EV9-E01-ebe9b3",
+      "task_id": "EV9-E01-ebe9b3",
+      "passed": true,
+      "reason": "通过",
+      "error": "",
+      "latency_ms": 827.0,
+      "prompt_tokens": 499,
+      "completion_tokens": 88,
+      "trace": [
+        {
+          "step": "run_pipeline",
+          "mode": "rules_and_local_llm",
+          "semantic_status": "ok",
+          "latency_ms": {
+            "semantic_ms": 826.2,
+            "prompt_tokens": 499,
+            "completion_tokens": 88
+          }
+        }
+      ],
+      "manual_judgement": "",
+      "mode": "rules_and_local_llm",
+      "semantic_status": "ok",
+      "warnings": [],
+      "output": [
+        {
+          "type": "PERSON",
+          "text": "张伟",
+          "start": 3,
+          "end": 5,
+          "confidence": 0.95,
+          "source": "local_llm"
+        },
+        {
+          "type": "PHONE",
+          "text": "13800138000",
+          "start": 10,
+          "end": 21,
+          "confidence": 0.99,
+          "source": "rule"
+        },
+        {
+          "type": "EMAIL",
+          "text": "zhang@example.com",
+          "start": 25,
+          "end": 42,
+          "confidence": 0.99,
+          "source": "rule"
+        },
+        {
+          "type": "ADDRESS",
+          "text": "安徽省芜湖市镜湖区北京路 12 号",
+          "start": 46,
+          "end": 63,
+          "confidence": 0.9,
+          "source": "local_llm"
+        }
+      ],
+      "repeat_index": 3
+    },
+    {
+      "id": "E07",
+      "category": "边界",
+      "type": "detect",
+      "input": "请寄到安徽省芜湖市弋江区花津南路 8 号，收件人赵敏；同一地址上次也寄过，还是安徽省芜湖市弋江区花津南路 8 号。",
+      "run_id": "EV9-E07-afd24b",
+      "task_id": "EV9-E07-afd24b",
+      "passed": false,
+      "reason": "缺少：PERSON:赵敏×1",
+      "error": "",
+      "latency_ms": 621.5,
+      "prompt_tokens": 502,
+      "completion_tokens": 57,
+      "trace": [
+        {
+          "step": "run_pipeline",
+          "mode": "rules_and_local_llm",
+          "semantic_status": "ok",
+          "latency_ms": {
+            "semantic_ms": 620.5,
+            "prompt_tokens": 502,
+            "completion_tokens": 57
+          }
+        }
+      ],
+      "manual_judgement": "",
+      "mode": "rules_and_local_llm",
+      "semantic_status": "ok",
+      "warnings": [],
+      "output": [
+        {
+          "type": "ADDRESS",
+          "text": "安徽省芜湖市弋江区花津南路 8 号",
+          "start": 3,
+          "end": 20,
+          "confidence": 0.95,
+          "source": "local_llm"
+        },
+        {
+          "type": "ADDRESS",
+          "text": "安徽省芜湖市弋江区花津南路 8 号",
+          "start": 39,
+          "end": 56,
+          "confidence": 0.95,
+          "source": "local_llm"
+        }
+      ],
+      "repeat_index": 1
+    },
+    {
+      "id": "E07",
+      "category": "边界",
+      "type": "detect",
+      "input": "请寄到安徽省芜湖市弋江区花津南路 8 号，收件人赵敏；同一地址上次也寄过，还是安徽省芜湖市弋江区花津南路 8 号。",
+      "run_id": "EV9-E07-ea9448",
+      "task_id": "EV9-E07-ea9448",
+      "passed": false,
+      "reason": "缺少：PERSON:赵敏×1",
+      "error": "",
+      "latency_ms": 607.1,
+      "prompt_tokens": 502,
+      "completion_tokens": 57,
+      "trace": [
+        {
+          "step": "run_pipeline",
+          "mode": "rules_and_local_llm",
+          "semantic_status": "ok",
+          "latency_ms": {
+            "semantic_ms": 606.1,
+            "prompt_tokens": 502,
+            "completion_tokens": 57
+          }
+        }
+      ],
+      "manual_judgement": "",
+      "mode": "rules_and_local_llm",
+      "semantic_status": "ok",
+      "warnings": [],
+      "output": [
+        {
+          "type": "ADDRESS",
+          "text": "安徽省芜湖市弋江区花津南路 8 号",
+          "start": 3,
+          "end": 20,
+          "confidence": 0.95,
+          "source": "local_llm"
+        },
+        {
+          "type": "ADDRESS",
+          "text": "安徽省芜湖市弋江区花津南路 8 号",
+          "start": 39,
+          "end": 56,
+          "confidence": 0.95,
+          "source": "local_llm"
+        }
+      ],
+      "repeat_index": 2
+    },
+    {
+      "id": "E07",
+      "category": "边界",
+      "type": "detect",
+      "input": "请寄到安徽省芜湖市弋江区花津南路 8 号，收件人赵敏；同一地址上次也寄过，还是安徽省芜湖市弋江区花津南路 8 号。",
+      "run_id": "EV9-E07-d38cd8",
+      "task_id": "EV9-E07-d38cd8",
+      "passed": false,
+      "reason": "缺少：PERSON:赵敏×1",
+      "error": "",
+      "latency_ms": 568.9,
+      "prompt_tokens": 502,
+      "completion_tokens": 57,
+      "trace": [
+        {
+          "step": "run_pipeline",
+          "mode": "rules_and_local_llm",
+          "semantic_status": "ok",
+          "latency_ms": {
+            "semantic_ms": 567.8,
+            "prompt_tokens": 502,
+            "completion_tokens": 57
+          }
+        }
+      ],
+      "manual_judgement": "",
+      "mode": "rules_and_local_llm",
+      "semantic_status": "ok",
+      "warnings": [],
+      "output": [
+        {
+          "type": "ADDRESS",
+          "text": "安徽省芜湖市弋江区花津南路 8 号",
+          "start": 3,
+          "end": 20,
+          "confidence": 0.95,
+          "source": "local_llm"
+        },
+        {
+          "type": "ADDRESS",
+          "text": "安徽省芜湖市弋江区花津南路 8 号",
+          "start": 39,
+          "end": 56,
+          "confidence": 0.95,
+          "source": "local_llm"
+        }
+      ],
+      "repeat_index": 3
+    },
+    {
+      "id": "E13",
+      "category": "负例",
+      "type": "detect",
+      "input": "课程编号 13800138000，参加培训的是刘洋，他的邮箱是 liuyang@test.cn。",
+      "run_id": "EV9-E13-aec9a5",
+      "task_id": "EV9-E13-aec9a5",
+      "passed": false,
+      "reason": "多出：PHONE:13800138000×1；命中禁止项：PHONE:13800138000",
+      "error": "",
+      "latency_ms": 475.8,
+      "prompt_tokens": 489,
+      "completion_tokens": 40,
+      "trace": [
+        {
+          "step": "run_pipeline",
+          "mode": "rules_and_local_llm",
+          "semantic_status": "ok",
+          "latency_ms": {
+            "semantic_ms": 474.9,
+            "prompt_tokens": 489,
+            "completion_tokens": 40
+          }
+        }
+      ],
+      "manual_judgement": "",
+      "mode": "rules_and_local_llm",
+      "semantic_status": "ok",
+      "warnings": [],
+      "output": [
+        {
+          "type": "PHONE",
+          "text": "13800138000",
+          "start": 5,
+          "end": 16,
+          "confidence": 0.99,
+          "source": "rule"
+        },
+        {
+          "type": "PERSON",
+          "text": "刘洋",
+          "start": 23,
+          "end": 25,
+          "confidence": 0.95,
+          "source": "local_llm"
+        },
+        {
+          "type": "EMAIL",
+          "text": "liuyang@test.cn",
+          "start": 32,
+          "end": 47,
+          "confidence": 0.99,
+          "source": "rule"
+        }
+      ],
+      "repeat_index": 1
+    },
+    {
+      "id": "E13",
+      "category": "负例",
+      "type": "detect",
+      "input": "课程编号 13800138000，参加培训的是刘洋，他的邮箱是 liuyang@test.cn。",
+      "run_id": "EV9-E13-b2a297",
+      "task_id": "EV9-E13-b2a297",
+      "passed": false,
+      "reason": "多出：PHONE:13800138000×1；命中禁止项：PHONE:13800138000",
+      "error": "",
+      "latency_ms": 472.8,
+      "prompt_tokens": 489,
+      "completion_tokens": 40,
+      "trace": [
+        {
+          "step": "run_pipeline",
+          "mode": "rules_and_local_llm",
+          "semantic_status": "ok",
+          "latency_ms": {
+            "semantic_ms": 471.9,
+            "prompt_tokens": 489,
+            "completion_tokens": 40
+          }
+        }
+      ],
+      "manual_judgement": "",
+      "mode": "rules_and_local_llm",
+      "semantic_status": "ok",
+      "warnings": [],
+      "output": [
+        {
+          "type": "PHONE",
+          "text": "13800138000",
+          "start": 5,
+          "end": 16,
+          "confidence": 0.99,
+          "source": "rule"
+        },
+        {
+          "type": "PERSON",
+          "text": "刘洋",
+          "start": 23,
+          "end": 25,
+          "confidence": 0.95,
+          "source": "local_llm"
+        },
+        {
+          "type": "EMAIL",
+          "text": "liuyang@test.cn",
+          "start": 32,
+          "end": 47,
+          "confidence": 0.99,
+          "source": "rule"
+        }
+      ],
+      "repeat_index": 2
+    },
+    {
+      "id": "E13",
+      "category": "负例",
+      "type": "detect",
+      "input": "课程编号 13800138000，参加培训的是刘洋，他的邮箱是 liuyang@test.cn。",
+      "run_id": "EV9-E13-1df259",
+      "task_id": "EV9-E13-1df259",
+      "passed": false,
+      "reason": "多出：PHONE:13800138000×1；命中禁止项：PHONE:13800138000",
+      "error": "",
+      "latency_ms": 519.2,
+      "prompt_tokens": 489,
+      "completion_tokens": 40,
+      "trace": [
+        {
+          "step": "run_pipeline",
+          "mode": "rules_and_local_llm",
+          "semantic_status": "ok",
+          "latency_ms": {
+            "semantic_ms": 518.2,
+            "prompt_tokens": 489,
+            "completion_tokens": 40
+          }
+        }
+      ],
+      "manual_judgement": "",
+      "mode": "rules_and_local_llm",
+      "semantic_status": "ok",
+      "warnings": [],
+      "output": [
+        {
+          "type": "PHONE",
+          "text": "13800138000",
+          "start": 5,
+          "end": 16,
+          "confidence": 0.99,
+          "source": "rule"
+        },
+        {
+          "type": "PERSON",
+          "text": "刘洋",
+          "start": 23,
+          "end": 25,
+          "confidence": 0.95,
+          "source": "local_llm"
+        },
+        {
+          "type": "EMAIL",
+          "text": "liuyang@test.cn",
+          "start": 32,
+          "end": 47,
+          "confidence": 0.99,
+          "source": "rule"
+        }
+      ],
+      "repeat_index": 3
+    },
+    {
+      "id": "E19",
+      "category": "降级",
+      "type": "model_down",
+      "input": "联系人张伟，手机号 13800138000，邮箱 zhang@example.com。",
+      "run_id": "EV9-E19-a76404",
+      "task_id": "68801887",
+      "passed": true,
+      "reason": "通过",
+      "error": "",
+      "latency_ms": 32.6,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "trace": [
+        {
+          "step": "AI_FORCE_DOWN + detect",
+          "mode": "rules_only"
+        }
+      ],
+      "manual_judgement": "",
+      "mode": "rules_only",
+      "warnings": [
+        "语义模型服务当前不可用，已切换到规则模式，姓名和地址可能遗漏，请人工检查。"
+      ],
+      "output": [
+        {
+          "type": "PHONE",
+          "text": "13800138000"
+        },
+        {
+          "type": "EMAIL",
+          "text": "zhang@example.com"
+        }
+      ],
+      "repeat_index": 1
+    },
+    {
+      "id": "E19",
+      "category": "降级",
+      "type": "model_down",
+      "input": "联系人张伟，手机号 13800138000，邮箱 zhang@example.com。",
+      "run_id": "EV9-E19-53a0ef",
+      "task_id": "2981c65a",
+      "passed": true,
+      "reason": "通过",
+      "error": "",
+      "latency_ms": 9.2,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "trace": [
+        {
+          "step": "AI_FORCE_DOWN + detect",
+          "mode": "rules_only"
+        }
+      ],
+      "manual_judgement": "",
+      "mode": "rules_only",
+      "warnings": [
+        "语义模型服务当前不可用，已切换到规则模式，姓名和地址可能遗漏，请人工检查。"
+      ],
+      "output": [
+        {
+          "type": "PHONE",
+          "text": "13800138000"
+        },
+        {
+          "type": "EMAIL",
+          "text": "zhang@example.com"
+        }
+      ],
+      "repeat_index": 2
+    },
+    {
+      "id": "E19",
+      "category": "降级",
+      "type": "model_down",
+      "input": "联系人张伟，手机号 13800138000，邮箱 zhang@example.com。",
+      "run_id": "EV9-E19-89096d",
+      "task_id": "9dc82d79",
+      "passed": true,
+      "reason": "通过",
+      "error": "",
+      "latency_ms": 8.7,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "trace": [
+        {
+          "step": "AI_FORCE_DOWN + detect",
+          "mode": "rules_only"
+        }
+      ],
+      "manual_judgement": "",
+      "mode": "rules_only",
+      "warnings": [
+        "语义模型服务当前不可用，已切换到规则模式，姓名和地址可能遗漏，请人工检查。"
+      ],
+      "output": [
+        {
+          "type": "PHONE",
+          "text": "13800138000"
+        },
+        {
+          "type": "EMAIL",
+          "text": "zhang@example.com"
+        }
+      ],
+      "repeat_index": 3
+    }
+  ]
+}
