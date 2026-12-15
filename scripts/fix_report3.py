@@ -110,6 +110,10 @@ set_para(summary, "十七、实验小结")
 # 5) 缩放超宽表格，避免右侧文字被裁掉
 from docx.oxml.ns import qn
 for tab in doc.tables:
+    for row in tab.rows:
+        trPr = row._tr.get_or_add_trPr()
+        if trPr.find(qn('w:cantSplit')) is None:
+            trPr.append(row._tr.makeelement(qn('w:cantSplit'), {}))
     grid = tab._tbl.tblGrid.findall(qn('w:gridCol'))
     widths = [int(g.get(qn('w:w'))) for g in grid]
     total = sum(widths)
