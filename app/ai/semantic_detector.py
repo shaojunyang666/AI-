@@ -27,7 +27,7 @@ DEFAULT_CONFIG = {
     "top_p": 0.9,
     "max_tokens": 512,
     "timeout_seconds": 60,
-    "prompt_version": "v2",
+    "prompt_version": "v3",
 }
 
 

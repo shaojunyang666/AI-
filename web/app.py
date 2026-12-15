@@ -91,6 +91,9 @@ class ExportIn(BaseModel):
     filename: str = ""
 
 
+VALID_ENTITY_TYPES = {"PERSON", "PHONE", "EMAIL", "ID_CARD", "ADDRESS"}
+
+
 def get_task(task_id: str) -> Task:
     task = TASKS.get(task_id)
     if not task:
@@ -180,6 +183,9 @@ def patch_entity(task_id: str, entity_id: str, payload: EntityPatch) -> dict:
             if payload.status in ("pending", "confirmed", "ignored"):
                 e["status"] = payload.status
             if payload.type:
+                if payload.type not in VALID_ENTITY_TYPES:
+                    raise HTTPException(status_code=400,
+                                        detail={"code": "INVALID_ENTITY_TYPE", "message": "候选类型不在允许范围内。"})
                 e["type"] = payload.type
             task.updated_at = time.time()
             return task.detail()

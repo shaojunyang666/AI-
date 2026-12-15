@@ -62,6 +62,9 @@ def merge(text: str, rule_entities: list, llm_entities: list) -> tuple[list[dict
         taken.append((e.start, e.end))
 
     for e in llm_entities:
+        if not (0 <= e.start < e.end <= len(text)):
+            notes.append(f"候选 {e.type} 跨度越界，已丢弃")
+            continue
         value = text[e.start:e.end]
         if any(e.start < t_end and e.end > t_start for t_start, t_end in taken):
             continue
@@ -138,6 +141,16 @@ def _detect_chunks(detector: LocalSemanticDetector, text: str) -> SemanticResult
     )
 
 
+def _mask_for_model(text: str, rule_entities: list) -> str:
+    """送模型前把规则已识别的手机号、邮箱、身份证号替换成等长 X，偏移不变。"""
+    chars = list(text)
+    for e in rule_entities:
+        if e.type in ("PHONE", "EMAIL", "ID_CARD"):
+            for i in range(e.start, e.end):
+                chars[i] = "X"
+    return "".join(chars)
+
+
 def run_pipeline(text: str, use_semantic: bool = True,
                  detector: LocalSemanticDetector | None = None,
                  postprocess: bool = True) -> PipelineResult:
@@ -149,7 +162,7 @@ def run_pipeline(text: str, use_semantic: bool = True,
     llm_entities: list = []
     if use_semantic:
         det = detector or LocalSemanticDetector()
-        sem: SemanticResult = _detect_chunks(det, text)
+        sem: SemanticResult = _detect_chunks(det, _mask_for_model(text, rule))
         latency["semantic_ms"] = round(sem.latency_ms, 1)
         latency["prompt_tokens"] = sem.prompt_tokens
         latency["completion_tokens"] = sem.completion_tokens
