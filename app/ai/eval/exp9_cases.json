@@ -1,0 +1,195 @@
+{
+  "version": "1.0",
+  "description": "实验9 评测集：20 条用例，覆盖正常文本、边界、异常输入、状态和降级。",
+  "cases": [
+    {
+      "id": "E01",
+      "category": "正常",
+      "type": "detect",
+      "text": "联系人张伟，手机号 13800138000，邮箱 zhang@example.com，住址是安徽省芜湖市镜湖区北京路 12 号。",
+      "expected": [
+        {"type": "PERSON", "text": "张伟"},
+        {"type": "PHONE", "text": "13800138000"},
+        {"type": "EMAIL", "text": "zhang@example.com"},
+        {"type": "ADDRESS", "text": "安徽省芜湖市镜湖区北京路 12 号"}
+      ]
+    },
+    {
+      "id": "E02",
+      "category": "正常",
+      "type": "detect",
+      "text": "张伟提交了材料，稍后请联系张伟，他的手机号是 13900139000。",
+      "expected": [
+        {"type": "PERSON", "text": "张伟", "count": 2},
+        {"type": "PHONE", "text": "13900139000"}
+      ]
+    },
+    {
+      "id": "E03",
+      "category": "正常",
+      "type": "detect",
+      "text": "身份证号 11010519491231002X，持证人李静，联系地址为软件园 3 号楼 502 室。",
+      "expected": [
+        {"type": "ID_CARD", "text": "11010519491231002X"},
+        {"type": "PERSON", "text": "李静"},
+        {"type": "ADDRESS", "text": "软件园 3 号楼 502 室"}
+      ]
+    },
+    {
+      "id": "E04",
+      "category": "边界",
+      "type": "detect",
+      "text": "请把资料交给小王，他还住在原来的地方。",
+      "expected": [
+        {"type": "PERSON", "text": "小王"}
+      ],
+      "forbid": [{"type": "ADDRESS", "text": "原来的地方"}]
+    },
+    {
+      "id": "E05",
+      "category": "正常",
+      "type": "detect",
+      "text": "这件事需要问一下王老师，他已经把课程表发到邮箱 teacher@example.com。",
+      "expected": [
+        {"type": "PERSON", "text": "王老师"},
+        {"type": "EMAIL", "text": "teacher@example.com"}
+      ]
+    },
+    {
+      "id": "E06",
+      "category": "正常",
+      "type": "detect",
+      "text": "客户 Tom 的助理叫陈晨，电话 13700137000，地址是上海市浦东新区世纪大道 100 号。",
+      "expected": [
+        {"type": "PERSON", "text": "Tom"},
+        {"type": "PERSON", "text": "陈晨"},
+        {"type": "PHONE", "text": "13700137000"},
+        {"type": "ADDRESS", "text": "上海市浦东新区世纪大道 100 号"}
+      ]
+    },
+    {
+      "id": "E07",
+      "category": "边界",
+      "type": "detect",
+      "text": "请寄到安徽省芜湖市弋江区花津南路 8 号，收件人赵敏；同一地址上次也寄过，还是安徽省芜湖市弋江区花津南路 8 号。",
+      "expected": [
+        {"type": "PERSON", "text": "赵敏"},
+        {"type": "ADDRESS", "text": "安徽省芜湖市弋江区花津南路 8 号", "count": 2}
+      ]
+    },
+    {
+      "id": "E08",
+      "category": "正常",
+      "type": "detect",
+      "text": "刘洋的电话是 13600136000，邮箱 liuyang@test.cn，地址在南京市鼓楼区中山路 5 号。",
+      "expected": [
+        {"type": "PERSON", "text": "刘洋"},
+        {"type": "PHONE", "text": "13600136000"},
+        {"type": "EMAIL", "text": "liuyang@test.cn"},
+        {"type": "ADDRESS", "text": "南京市鼓楼区中山路 5 号"}
+      ]
+    },
+    {
+      "id": "E09",
+      "category": "正常",
+      "type": "detect",
+      "text": "李老师和王经理下午开会，会议室在软件园 2 号楼 301 室，联系电话 13500135000。",
+      "expected": [
+        {"type": "PERSON", "text": "李老师"},
+        {"type": "PERSON", "text": "王经理"},
+        {"type": "ADDRESS", "text": "软件园 2 号楼 301 室"},
+        {"type": "PHONE", "text": "13500135000"}
+      ]
+    },
+    {
+      "id": "E10",
+      "category": "负例",
+      "type": "detect",
+      "text": "他最喜欢玩王者荣耀，周末常去芜湖市图书馆。",
+      "expected": []
+    },
+    {
+      "id": "E11",
+      "category": "负例",
+      "type": "detect",
+      "text": "请老师帮忙看一下这份材料，经理那边已经确认过了。",
+      "expected": []
+    },
+    {
+      "id": "E12",
+      "category": "边界",
+      "type": "detect",
+      "text": "会议地点在安徽师范大学花津校区，具体教室另行通知。",
+      "expected": []
+    },
+    {
+      "id": "E13",
+      "category": "负例",
+      "type": "detect",
+      "text": "课程编号 13800138000，参加培训的是刘洋，他的邮箱是 liuyang@test.cn。",
+      "expected": [
+        {"type": "PERSON", "text": "刘洋"},
+        {"type": "EMAIL", "text": "liuyang@test.cn"}
+      ],
+      "forbid": [{"type": "PHONE", "text": "13800138000"}]
+    },
+    {
+      "id": "E14",
+      "category": "边界",
+      "type": "detect",
+      "text": "附件是一张扫描件，里面的内容需要人工查看。",
+      "expected": []
+    },
+    {
+      "id": "E15",
+      "category": "异常",
+      "type": "api_error",
+      "text": "   ",
+      "expect_status": 400,
+      "expect_code": "INVALID_INPUT"
+    },
+    {
+      "id": "E16",
+      "category": "异常",
+      "type": "api_error",
+      "text": "字",
+      "repeat": 50001,
+      "expect_status": 400,
+      "expect_code": "TEXT_TOO_LONG"
+    },
+    {
+      "id": "E17",
+      "category": "状态",
+      "type": "review_required",
+      "text": "联系人张伟，手机号 13800138000，邮箱 zhang@example.com。",
+      "expect_status": 409,
+      "expect_code": "REVIEW_INCOMPLETE"
+    },
+    {
+      "id": "E18",
+      "category": "状态",
+      "type": "cancel",
+      "text": "联系人张伟，手机号 13800138000。",
+      "expect_status": 409,
+      "expect_code": "TASK_CANCELLED"
+    },
+    {
+      "id": "E19",
+      "category": "降级",
+      "type": "model_down",
+      "text": "联系人张伟，手机号 13800138000，邮箱 zhang@example.com。",
+      "expected": [
+        {"type": "PHONE", "text": "13800138000"},
+        {"type": "EMAIL", "text": "zhang@example.com"}
+      ]
+    },
+    {
+      "id": "E20",
+      "category": "状态",
+      "type": "review_export",
+      "text": "联系人张伟，手机号 13800138000，邮箱 zhang@example.com。",
+      "expected_placeholders": ["[姓名 1]", "[手机号 1]", "[邮箱 1]"],
+      "expect_original_absent": ["13800138000", "zhang@example.com"]
+    }
+  ]
+}
