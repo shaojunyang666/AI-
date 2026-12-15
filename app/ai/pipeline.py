@@ -5,7 +5,7 @@ import re
 from dataclasses import dataclass, field
 
 from app.detectors.rule_detector import RuleDetector
-from app.ai.semantic_detector import LocalSemanticDetector, SemanticResult
+from app.ai.semantic_detector import LocalSemanticDetector, SemanticEntity, SemanticResult
 
 # 单独的称谓、代词不构成姓名
 PERSON_STOPWORDS = {"老师", "经理", "先生", "女士", "同学", "医生", "他", "她", "它", "本人", "对方"}
@@ -92,6 +92,52 @@ def _simple_merge(text: str, rule_entities: list, llm_entities: list) -> tuple[l
     return merged, []
 
 
+def _split_chunks(text: str) -> list[tuple[int, str]]:
+    """按句号/分号/问号/叹号/换行切分；保留偏移量，单片不切。"""
+    chunks = []
+    for match in re.finditer(r"[^。！？；\n]+[。！？；\n]?", text):
+        value = match.group()
+        if value.strip():
+            chunks.append((match.start(), value))
+    return chunks
+
+
+def _detect_chunks(detector: LocalSemanticDetector, text: str) -> SemanticResult:
+    """文本含多个句子时逐句调用模型，合并结果并还原原始偏移。"""
+    chunks = _split_chunks(text)
+    if len(chunks) <= 1:
+        return detector.detect(text)
+
+    entities: list[SemanticEntity] = []
+    total_ms = 0.0
+    prompt_tokens = 0
+    completion_tokens = 0
+    for offset, chunk in chunks:
+        part = detector.detect(chunk)
+        total_ms += part.latency_ms
+        prompt_tokens += part.prompt_tokens
+        completion_tokens += part.completion_tokens
+        if part.status != "ok":
+            return SemanticResult(
+                status=part.status,
+                detail=f"分块 {offset}: {part.detail}",
+                latency_ms=total_ms,
+                prompt_version=detector.prompt_version,
+                prompt_tokens=prompt_tokens,
+                completion_tokens=completion_tokens,
+            )
+        for e in part.entities:
+            entities.append(SemanticEntity(e.type, e.start + offset, e.end + offset, e.confidence, e.source))
+    return SemanticResult(
+        entities=entities,
+        status="ok",
+        latency_ms=total_ms,
+        prompt_version=detector.prompt_version,
+        prompt_tokens=prompt_tokens,
+        completion_tokens=completion_tokens,
+    )
+
+
 def run_pipeline(text: str, use_semantic: bool = True,
                  detector: LocalSemanticDetector | None = None,
                  postprocess: bool = True) -> PipelineResult:
@@ -103,7 +149,7 @@ def run_pipeline(text: str, use_semantic: bool = True,
     llm_entities: list = []
     if use_semantic:
         det = detector or LocalSemanticDetector()
-        sem: SemanticResult = det.detect(text)
+        sem: SemanticResult = _detect_chunks(det, text)
         latency["semantic_ms"] = round(sem.latency_ms, 1)
         latency["prompt_tokens"] = sem.prompt_tokens
         latency["completion_tokens"] = sem.completion_tokens
