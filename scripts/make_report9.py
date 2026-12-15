@@ -426,7 +426,7 @@ table(
         ["第一轮结果", "artifacts/exp9/results_r1.json（代码提交 0407fe5）"],
         ["第二轮结果", "artifacts/exp9/results_r2.json（代码提交 407c679）"],
         ["稳定性和日志", "artifacts/exp9/stability_baseline.json、stability_r2.json、run_r2.txt、pytest_r2.txt"],
-        ["仓库地址", "https://github.com/shaojunyang666/AI-.git（本地仓库的提交需推送到远端）"],
+        ["仓库地址", "https://github.com/shaojunyang666/AI-.git（已推送到 main 分支）"],
     ],
     widths=[1.5, 5.0],
     size=9,
