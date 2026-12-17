@@ -1,0 +1,23 @@
+﻿PASS E01 通过
+PASS E02 通过
+PASS E03 通过
+PASS E04 通过
+PASS E05 通过
+PASS E06 通过
+PASS E07 通过
+PASS E08 通过
+PASS E09 通过
+PASS E10 通过
+PASS E11 通过
+PASS E12 通过
+PASS E13 通过
+PASS E14 通过
+PASS E15 通过
+PASS E16 通过
+PASS E17 通过
+PASS E18 通过
+PASS E19 通过
+PASS E20 通过
+
+SUMMARY {"label": "final", "total": 20, "passed": 20, "failed": 0, "pass_rate": 1.0, "avg_latency_ms_all": 782.8, "avg_latency_ms_detect": 1067.1, "detect_count": 14, "prompt_tokens": 10990, "completion_tokens": 587}
+saved C:\Users\Lenovo\Documents\deepseek-harness\default-workspace\privacy-redaction-agent\artifacts\exp9\results_final.json

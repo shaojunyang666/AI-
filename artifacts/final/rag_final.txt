@@ -1,0 +1,19 @@
+﻿Q: 软件支持哪些输入格式？
+  hits: [('S1', 26.412)]
+  rag: 支持的输入格式：粘贴中文文本，导入UTF-8编码的TXT和DOCX文件。 依据：[S1]
+  direct: 软件支持的输入格式包括：文本、图片、音频、视频、PDF、DOC、DOCX、RTF、TXT、HTML、XML、EPUB、MOBI、AZW、EPUB、MOBI、AZW、TXT、HTML、XML、EPUB、MOBI、AZW、TXT、HTML、XML、EPUB、MOBI、AZW、TXT、HTML、XML、EPUB、MOBI、A
+Q: 模型不可用时系统会怎样处理？
+  hits: [('S5', 20.233)]
+  rag: 系统切换到规则模式，仍能检测手机号、邮箱和身份证号，但姓名和地址可能遗漏，需要人工检查。 依据：[S5]
+  direct: 模型不可用时，系统会提示用户模型不可用，需要重新下载或联系客服。
+Q: 软件是否保证检测出所有个人信息？
+  hits: [('S7', 38.558)]
+  rag: 不能保证 依据：[S7]
+  direct: 软件并不能保证检测出所有个人信息。
+Q: 黄山市今天的天气怎么样？
+  hits: []
+  rag: 资料不足，无法回答。
+  direct: 黄山市今天的天气情况是晴，气温为15℃到25℃。
+PROMPT V1: 系统切换到规则模式，仍能检测手机号、邮箱和身份证号，但姓名和地址可能遗漏，需要人工检查。
+PROMPT V2: 系统切换到规则模式，仍能检测手机号、邮箱和身份证号，但姓名和地址可能遗漏，需要人工检查。 依据：[S5]
+saved C:\Users\Lenovo\Documents\deepseek-harness\default-workspace\privacy-redaction-agent\artifacts\exp5\rag_results.json
